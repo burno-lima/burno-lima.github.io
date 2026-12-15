@@ -67,11 +67,11 @@ master
 3. Criar a `-stg` a partir dela, em outro worktree.
 4. Fazer o merge da `staging` na `-stg`.
 5. Conferir o build na `-stg` e publicar as duas branches.
-6. Abrir o PR da `-stg` para `staging`, onde o QA testa.
+6. Abrir o PR da `-stg` para `staging`, onde eu testo.
 
-A branch original não recebe a staging. Ela fica limpa, só com o trabalho da task, pronta para ir para a `master` depois. Se a task é de uma feature grande, depois do QA aprovar ela ganha um segundo PR, para a `feature/<nome>`.
+A branch original não recebe a staging. Ela fica limpa, só com o trabalho da task, pronta para ir para a `master` depois. Se a task é de uma feature grande, depois de testada e aprovada ela ganha um segundo PR, para a `feature/<nome>`.
 
-### Correção do QA ou de review
+### Correção depois do teste ou do review
 
 **Commitar só na original e depois levar para a `-stg`.** Nunca commitar direto na `-stg`: a correção ficaria só em staging e se perderia quando a original fosse para a `master`.
 
@@ -167,7 +167,7 @@ O hook é só uma rede de segurança. A garantia de verdade é a proteção de b
 - **`.env` sempre por cópia.** Com hardlink, editar em um lugar pode mudar no outro.
 - **Banco local é um só.** Ele sobe a partir do clone, e as tasks só se conectam. Duas tasks com migrations diferentes não rodam ao mesmo tempo.
 - **Nomes que colidem.** `feat/a-b` e `feat/a/b` dão na mesma pasta. Conferir a branch antes de reaproveitar uma pasta.
-- **Remover só depois do QA aprovar.** O merge em staging não encerra a task, porque o QA testa depois dele. Em feature grande, esperar também o segundo PR.
+- **Remover só depois de testar e aprovar.** O merge em staging não encerra a task, porque o teste vem depois dele. Em feature grande, esperar também o segundo PR.
 - **Antes de remover um worktree,** conferir se não ficou nada sem commit ou sem push.
 
 ## Regras para o agente
@@ -175,5 +175,5 @@ O hook é só uma rede de segurança. A garantia de verdade é a proteção de b
 - Trabalhar só dentro da pasta da task, nunca no clone.
 - Criar a branch a partir da `master`, salvo se eu pedir outra base.
 - Commitar só na branch original. A `-stg` só recebe.
-- PR sempre da `-stg` para `staging`. Para `master`, quem leva é o tech lead.
+- PR sempre da `-stg` para `staging`. Quem aprova os PRs e leva para a `master` sou eu.
 - Nunca fazer push direto em `staging` ou `master`, nem `push --force`.

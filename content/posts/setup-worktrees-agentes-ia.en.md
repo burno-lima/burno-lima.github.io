@@ -68,11 +68,11 @@ master
 3. Create the `-stg` branch from it, in another worktree.
 4. Merge `staging` into `-stg`.
 5. Check the build on `-stg` and push both branches.
-6. Open the PR from `-stg` to `staging`, where QA tests it.
+6. Open the PR from `-stg` to `staging`, where I test it.
 
-The original branch never receives staging. It stays clean, with only the task's work, ready to go to `master` later. If the task belongs to a large feature, it gets a second PR, to `feature/<name>`, after QA approves it.
+The original branch never receives staging. It stays clean, with only the task's work, ready to go to `master` later. If the task belongs to a large feature, it gets a second PR, to `feature/<name>`, once it has been tested and approved.
 
-### Fixes from QA or review
+### Fixes after testing or review
 
 **Commit only on the original, then bring it to `-stg`.** Never commit directly on `-stg`: the fix would exist only in staging and would be lost when the original went to `master`.
 
@@ -168,7 +168,7 @@ The hook is only a safety net. The real guarantee is branch protection on the gi
 - **Always copy `.env`.** With a hardlink, editing it in one place can change it in the other.
 - **There is only one local database.** It runs from the clone, and tasks only connect to it. Two tasks with different migrations can't run at the same time.
 - **Names that collide.** `feat/a-b` and `feat/a/b` end up in the same folder. Check the branch before reusing a folder.
-- **Remove only after QA approves.** The merge into staging doesn't end the task, because QA tests after it. In a large feature, wait for the second PR too.
+- **Remove only after testing and approving.** The merge into staging doesn't end the task, because testing comes after it. In a large feature, wait for the second PR too.
 - **Before removing a worktree,** check that nothing was left uncommitted or unpushed.
 
 ## Rules for the agent
@@ -176,5 +176,5 @@ The hook is only a safety net. The real guarantee is branch protection on the gi
 - Work only inside the task folder, never in the clone.
 - Create the branch from `master`, unless I ask for another base.
 - Commit only on the original branch. `-stg` only receives.
-- PRs always go from `-stg` to `staging`. The tech lead is the one who takes things to `master`.
+- PRs always go from `-stg` to `staging`. I'm the one who approves PRs and takes things to `master`.
 - Never push directly to `staging` or `master`, and never `push --force`.
