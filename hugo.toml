@@ -1,4 +1,4 @@
-baseURL = 'https://burno-lima.github.io/blog/'
+baseURL = 'https://burno-lima.github.io/blog-burno-lima/'
 title = 'Blog do Bruno Lima'
 theme = 'PaperMod'
 defaultContentLanguage = 'pt'

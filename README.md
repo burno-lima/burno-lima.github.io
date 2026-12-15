@@ -1,4 +1,4 @@
-# Blog
+# blog-burno-lima
 
 Site em [Hugo](https://gohugo.io/) com o tema PaperMod (submódulo git).
 A versão do Hugo está fixada no `mise.toml`.
