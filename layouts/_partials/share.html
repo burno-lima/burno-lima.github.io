@@ -1,0 +1,60 @@
+{{- /* Botão Share ao lado do título do post: abre uma janela com a prévia e as opções.
+       params.ShareButtons fica na fileira; params.ShareMore, no menu "...". */ -}}
+{{- if eq .Section "posts" }}
+{{- $url := .Permalink }}
+{{- $text := printf "%s %s" .Title $url }}
+{{- $platforms := dict
+  "x" (dict "name" "X" "href" (printf "https://x.com/intent/tweet?%s" (querify "text" .Title "url" $url)))
+  "linkedin" (dict "name" "LinkedIn" "href" (printf "https://www.linkedin.com/sharing/share-offsite/?%s" (querify "url" $url)))
+  "email" (dict "name" "Email" "href" (printf "mailto:?%s" (querify "subject" .Title "body" $url)))
+  "facebook" (dict "name" "Facebook" "href" (printf "https://www.facebook.com/sharer/sharer.php?%s" (querify "u" $url)))
+  "threads" (dict "name" "Threads" "href" (printf "https://www.threads.com/intent/post?%s" (querify "text" .Title "url" $url)))
+  "bluesky" (dict "name" "Bluesky" "href" (printf "https://bsky.app/intent/compose?%s" (querify "text" $text)))
+  "whatsapp" (dict "name" "WhatsApp" "href" (printf "https://api.whatsapp.com/send?%s" (querify "text" $text)))
+  "telegram" (dict "name" "Telegram" "href" (printf "https://t.me/share/url?%s" (querify "url" $url "text" .Title)))
+}}
+{{- range append (.Param "ShareMore") (.Param "ShareButtons") }}
+{{- if not (index $platforms .) }}{{ errorf "compartilhar: plataforma %q não existe" . }}{{ end }}
+{{- end }}
+<div class="share" lang="en">
+  <button type="button" id="share-open" class="share-open" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.600 13.500 6.800 4M15.400 6.500l-6.800 4"/></svg>
+    <span>Share</span>
+  </button>
+</div>
+<dialog id="share-dialog" class="share-dialog" lang="en" aria-labelledby="share-title" data-url="{{ $url }}" data-title="{{ .Title }}">
+  <header>
+    <h2 id="share-title">Share this post</h2>
+    <button type="button" class="share-close" aria-label="Close">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </header>
+  <div class="share-preview" lang="{{ site.Language.Locale }}">
+    <div class="share-cover"><span>{{ site.Title }}</span><strong>{{ .Title }}</strong></div>
+    <div class="share-text">
+      {{- with .Description }}<p>{{ . }}</p>{{ end }}
+      <small>{{ (urls.Parse $url).Host }}</small>
+    </div>
+  </div>
+  <div class="share-options">
+    <button type="button" class="share-option share-copy" title="Copy link" aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.500.5l3-3a5 5 0 0 0-7-7l-1.700 1.700"/><path d="M14 11a5 5 0 0 0-7.500-.5l-3 3a5 5 0 0 0 7 7l1.700-1.700"/></svg></button>
+    {{- range (.Param "ShareButtons") }}
+    {{- $platform := index $platforms . }}
+    <a class="share-option share-{{ . }}" title="{{ $platform.name }}" aria-label="{{ $platform.name }}" href="{{ replace $platform.href "+" "%20" | safeURL }}"{{ if ne . "email" }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ partial "svg.html" (dict "name" .) }}</a>
+    {{- end }}
+    <div class="share-more">
+      <button type="button" class="share-option" title="More" aria-label="More" aria-expanded="false" aria-controls="share-menu"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
+      <ul id="share-menu" class="share-menu" hidden>
+        {{- range (.Param "ShareMore") }}
+        {{- $platform := index $platforms . }}
+        <li><a class="share-{{ . }}" href="{{ replace $platform.href "+" "%20" | safeURL }}" target="_blank" rel="noopener noreferrer">{{ partial "svg.html" (dict "name" .) }}{{ $platform.name }}</a></li>
+        {{- end }}
+        <li class="share-native" hidden><button type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Other apps</button></li>
+      </ul>
+    </div>
+  </div>
+  <p class="share-status" role="status"></p>
+</dialog>
+{{- $js := resources.Get "js/share.js" | minify | fingerprint }}
+<script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+{{- end }}

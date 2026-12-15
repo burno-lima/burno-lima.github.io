@@ -1,0 +1,9 @@
+{{- /* Índice lateral dos posts. Só entra quando há pelo menos dois subtítulos. */ -}}
+{{- if and .IsPage (eq .Section "posts") (ge (len (findRE `<a href="#` .TableOfContents)) 2) }}
+<aside class="side-toc">
+  <p id="side-toc-title" lang="en">On this page</p>
+  <div role="navigation" aria-labelledby="side-toc-title">{{ .TableOfContents }}</div>
+</aside>
+{{- $js := resources.Get "js/side-toc.js" | minify | fingerprint }}
+<script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+{{- end }}

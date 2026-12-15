@@ -1,0 +1,24 @@
+/* TESTE de gradiente com as cores do solarized-osaka.
+   Para tirar, basta apagar este arquivo. */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    --glow: 13%;
+    background:
+        radial-gradient(60vw 70vh at 0% 0%, color-mix(in srgb, var(--cyan) var(--glow), transparent), transparent),
+        radial-gradient(55vw 70vh at 100% 15%, color-mix(in srgb, var(--violet) var(--glow), transparent), transparent),
+        radial-gradient(60vw 60vh at 70% 100%, color-mix(in srgb, var(--magenta) calc(var(--glow) * 0.7), transparent), transparent);
+}
+
+[data-theme="dark"] body::before {
+    --glow: 20%;
+}
+
+/* Filete colorido embaixo do cabeçalho. */
+.header {
+    border-bottom: 2px solid;
+    border-image: linear-gradient(90deg, var(--yellow), var(--orange), var(--magenta), var(--violet), var(--blue), var(--cyan)) 1;
+}

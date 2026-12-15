@@ -1,0 +1,793 @@
+@font-face {
+    font-family: 'Literata';
+    src: url('../../fonts/literata-latin-wght-normal.woff2') format('woff2');
+    font-weight: 200 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Literata';
+    src: url('../../fonts/literata-latin-wght-italic.woff2') format('woff2');
+    font-weight: 200 900;
+    font-style: italic;
+    font-display: swap;
+}
+
+/* Paleta do solarized-osaka. As cores de destaque usam a variante de cada modo
+   que passa de 4,5 de contraste: 300/500 no escuro, 700 no claro. */
+
+/* Claro */
+:root {
+    --header-height: 60px;
+    --theme: #fdf6e2;
+    --entry: #fdf6e2;
+    --primary: #002d38;
+    --secondary: #52676d;
+    --tertiary: #d5cfbb;
+    --content: #073541;
+    --code-bg: #ede7d4;
+    --code-block-bg: #f4ecd6;
+    --border: #e6dfca;
+    --inline-code-bg: #e9ecc0;
+    --code-text: #40565d;
+    --comment: #56686e;
+    --yellow: #755800;
+    --orange: #a23c11;
+    --red: #b7221f;
+    --magenta: #b02769;
+    --violet: #494eb6;
+    --blue: #1b6498;
+    --cyan: #1a6365;
+    --green: #586600;
+}
+
+/* Escuro */
+:root[data-theme="dark"] {
+    --theme: #00141a;
+    --entry: #00212a;
+    --primary: #ede7d4;
+    --secondary: #92a0a0;
+    --tertiary: #1d4a56;
+    --content: #bcc2b8;
+    --code-bg: #073541;
+    --code-block-bg: #00212a;
+    --border: #073541;
+    --inline-code-bg: #2c3300;
+    --code-text: #9eabad;
+    --comment: #7d9096;
+    --yellow: #c99a0a;
+    --orange: #f2703a;
+    --red: #f65351;
+    --magenta: #f254a1;
+    --violet: #9ca0ed;
+    --blue: #47adf5;
+    --cyan: #2aa298;
+    --green: #859900;
+}
+
+body {
+    font-family: 'Literata', Georgia, 'Times New Roman', serif;
+}
+
+.post-content {
+    font-size: 1.125rem;
+    line-height: 1.75;
+}
+
+.post-content p a,
+.post-content li a {
+    color: var(--blue);
+}
+
+/* Descrição do cartão um pouco maior que no tema, para ler melhor. */
+.post-entry .entry-content {
+    font-size: 1rem;
+}
+
+.post-entry .entry-footer {
+    font-size: 0.875rem;
+}
+
+.search-dialog {
+    width: min(560px, calc(100vw - 28px));
+    max-height: 70vh;
+    margin: 12vh auto auto;
+    padding: 12px;
+    overflow-y: auto;
+    border: 1px solid var(--tertiary);
+    border-radius: 12px;
+    background: var(--theme);
+    color: var(--content);
+}
+
+.search-dialog::backdrop {
+    background: rgb(0 20 26 / 0.6);
+}
+
+.search-dialog input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--tertiary);
+    border-radius: 8px;
+    background: var(--code-bg);
+    color: var(--primary);
+    font: inherit;
+}
+
+.search-status:not(:empty) {
+    padding: 14px 12px 6px;
+    color: var(--secondary);
+    font-size: 1rem;
+}
+
+.search-results {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.search-results a {
+    display: block;
+    margin-top: 6px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    line-height: 1.45;
+}
+
+.search-results a:hover,
+.search-results a:focus {
+    background: var(--code-bg);
+}
+
+.search-results span {
+    display: block;
+    color: var(--secondary);
+    font-size: 0.9375rem;
+}
+
+/* Markdown: as mesmas cores que o tema dá no editor. */
+.post-title,
+.page-header h1 {
+    color: var(--magenta);
+}
+
+.post-content h2 {
+    color: var(--violet);
+}
+
+.post-content h3 {
+    color: var(--orange);
+}
+
+.post-content :is(h4, h5, h6) {
+    color: var(--cyan);
+}
+
+.post-content strong {
+    color: var(--primary);
+}
+
+.post-content li::marker {
+    color: var(--orange);
+}
+
+.post-content th {
+    color: var(--yellow);
+}
+
+.post-content blockquote {
+    border-color: var(--violet);
+}
+
+.post-content :not(pre) > code {
+    background: var(--inline-code-bg);
+    color: var(--yellow);
+}
+
+.post-entry h2 {
+    color: var(--blue);
+}
+
+/* Código */
+.post-content pre code,
+.post-content .chroma {
+    color: var(--code-text);
+}
+
+.chroma :is(.c, .ch, .cm, .c1, .cs) {
+    color: var(--comment);
+    font-style: italic;
+}
+
+.chroma :is(.k, .kd, .kr, .kp, .o, .ow) {
+    color: var(--green);
+}
+
+.chroma :is(.kn, .cp, .cpf) {
+    color: var(--red);
+}
+
+.chroma :is(.kt, .nc, .nt) {
+    color: var(--yellow);
+}
+
+.chroma :is(.nf, .fm, .na) {
+    color: var(--blue);
+}
+
+.chroma :is(.s, .sa, .sb, .sc, .dl, .sd, .s2, .sh, .si, .sx, .sr, .s1, .ss, .m, .mb, .mf, .mh, .mi, .il, .mo, .kc, .no) {
+    color: var(--cyan);
+}
+
+.chroma :is(.nb, .bp, .se, .p) {
+    color: var(--orange);
+}
+
+.chroma :is(.n, .nx, .nn, .nv) {
+    color: var(--code-text);
+}
+
+/* Cabeçalho fixo */
+body {
+    --page-bg: var(--theme);
+}
+
+[data-theme="light"] body.list {
+    --page-bg: var(--code-bg);
+}
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid var(--border);
+    background: color-mix(in srgb, var(--page-bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+}
+
+.site-nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: calc(var(--nav-width) + var(--gap) * 2);
+    height: var(--header-height);
+    margin: auto;
+    padding: 0 var(--gap);
+}
+
+.site-name {
+    font-size: 1.375rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.site-menu {
+    display: flex;
+    gap: 20px;
+    margin-inline: 16px auto;
+    list-style: none;
+    font-size: 1rem;
+}
+
+.site-menu a {
+    display: block;
+    padding: 6px 0;
+    color: var(--secondary);
+}
+
+.site-menu a:hover {
+    color: var(--primary);
+}
+
+.site-menu a[aria-current] {
+    color: var(--orange);
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 240px;
+    height: 38px;
+    padding: 0 8px 0 12px;
+    border: 1px solid var(--tertiary);
+    border-radius: 8px;
+    background: var(--entry);
+    color: var(--secondary);
+    font: inherit;
+    font-size: 0.9375rem;
+    cursor: pointer;
+}
+
+.search-bar:hover {
+    border-color: var(--blue);
+}
+
+.search-bar kbd {
+    margin-inline-start: auto;
+    padding: 2px 6px;
+    border: 1px solid var(--tertiary);
+    border-radius: 5px;
+    font-family: system-ui, sans-serif;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.theme-switch {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    color: var(--primary);
+    cursor: pointer;
+}
+
+.theme-switch:hover {
+    color: var(--yellow);
+}
+
+@media (max-width: 768px) {
+    .search-bar {
+        width: 170px;
+    }
+}
+
+/* Em tela de toque não há teclado para o atalho. */
+@media (pointer: coarse) {
+    .search-bar kbd {
+        display: none;
+    }
+}
+
+/* Celular: o menu desce para uma segunda linha e a busca vira ícone. */
+@media (max-width: 600px) {
+    :root {
+        --header-height: 92px;
+    }
+
+    .site-nav {
+        flex-wrap: wrap;
+        align-content: center;
+        gap: 0 4px;
+    }
+
+    .site-name {
+        margin-inline-end: auto;
+    }
+
+    .site-menu {
+        order: 1;
+        width: 100%;
+        margin: 0;
+    }
+
+    .search-bar {
+        justify-content: center;
+        width: 38px;
+        padding: 0;
+        border-color: transparent;
+        background: none;
+        color: var(--primary);
+    }
+
+    .search-bar :is(span, kbd) {
+        display: none;
+    }
+}
+
+/* Títulos menores no celular. */
+@media (max-width: 600px) {
+    .post-title,
+    .page-header h1 {
+        font-size: 1.875rem;
+    }
+
+    .post-entry .entry-header h2 {
+        font-size: 1.3125rem;
+    }
+}
+
+/* Índice lateral: só quando sobra espaço à direita do texto. */
+.side-toc {
+    display: none;
+}
+
+@media (min-width: 1220px) {
+    .side-toc {
+        --side-gap: 40px;
+        display: block;
+        position: fixed;
+        top: 108px;
+        left: calc(50% + var(--main-width) / 2 + var(--side-gap));
+        width: min(250px, calc(50vw - var(--main-width) / 2 - var(--side-gap) - 24px));
+        max-height: calc(100vh - 160px);
+        overflow-y: auto;
+        font-size: 0.875rem;
+        line-height: 1.4;
+    }
+}
+
+.side-toc p {
+    margin-bottom: 8px;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.side-toc ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.side-toc a {
+    display: block;
+    padding: 5px 0 5px 12px;
+    border-inline-start: 2px solid var(--border);
+    color: var(--secondary);
+}
+
+.side-toc ul ul a {
+    padding-inline-start: 26px;
+}
+
+.side-toc a:hover {
+    color: var(--primary);
+}
+
+.side-toc a[aria-current] {
+    border-color: var(--orange);
+    color: var(--orange);
+}
+
+/* Respiro acima do subtítulo ao chegar por um link. */
+.post-content :is(h2, h3, h4) {
+    scroll-margin-top: calc(var(--header-height) + 24px);
+}
+
+/* Selo ⓘ IA */
+.meta-line,
+.ai-note {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+}
+
+.meta-line {
+    column-gap: 12px;
+}
+
+.ai-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--primary);
+    font-family: system-ui, sans-serif;
+    font-size: 0.875rem;
+    line-height: 1;
+}
+
+/* Aparece só o selo; o texto fica para leitores de tela e na dica do mouse. */
+.ai-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Tags no cartão. Ficam acima do link que cobre o cartão inteiro. */
+.post-entry .entry-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 16px;
+}
+
+.entry-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.entry-tags a {
+    position: relative;
+    z-index: 1;
+    display: block;
+    padding: 4px 0;
+    color: var(--cyan);
+}
+
+.entry-tags a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+}
+
+/* Troca de idioma */
+.lang-switch {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.875rem;
+}
+
+.lang-switch li + li::before {
+    content: '/';
+    color: var(--tertiary);
+}
+
+.lang-switch li {
+    display: flex;
+    align-items: center;
+}
+
+.lang-switch a {
+    padding: 8px 6px;
+    color: var(--secondary);
+}
+
+.lang-switch a:hover {
+    color: var(--primary);
+}
+
+.lang-switch a[aria-current] {
+    color: var(--orange);
+}
+
+/* Compartilhar */
+.title-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.title-row h1 {
+    flex: 1;
+    min-width: 0;
+}
+
+.share {
+    flex: none;
+    margin-top: 5px;
+}
+
+.share-open {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    height: 38px;
+    padding: 0 14px;
+    border: 1px solid var(--blue);
+    border-radius: 8px;
+    color: var(--blue);
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.share-open:hover {
+    background: color-mix(in srgb, var(--blue) 12%, transparent);
+}
+
+.share-dialog {
+    width: min(460px, calc(100vw - 28px));
+    max-height: calc(100dvh - 28px);
+    margin: auto;
+    padding: 18px;
+    overflow-y: auto;
+    border: 1px solid var(--tertiary);
+    border-radius: 14px;
+    background: var(--theme);
+    color: var(--content);
+}
+
+.share-dialog::backdrop {
+    background: rgb(0 20 26 / 0.6);
+}
+
+.share-dialog header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.share-dialog h2 {
+    color: var(--primary);
+    font-size: 1.125rem;
+}
+
+.share-close {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    color: var(--secondary);
+    cursor: pointer;
+}
+
+.share-close:hover {
+    color: var(--primary);
+}
+
+.share-preview {
+    overflow: hidden;
+    border: 1px solid var(--tertiary);
+    border-radius: 10px;
+    line-height: 1.4;
+}
+
+/* A capa é sempre escura, como uma imagem. */
+.share-cover {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    aspect-ratio: 1.91;
+    padding: 20px;
+    background:
+        linear-gradient(90deg, #c99a0a, #f2703a, #f254a1, #9ca0ed, #47adf5, #2aa298) bottom / 100% 4px no-repeat,
+        radial-gradient(circle at 0 0, #2aa29855, transparent 60%),
+        radial-gradient(circle at 100% 20%, #6d72c555, transparent 60%),
+        #00141a;
+    color: #ede7d4;
+}
+
+.share-cover span {
+    font-weight: 700;
+}
+
+.share-cover strong {
+    font-size: 1.5rem;
+    line-height: 1.25;
+}
+
+.share-text {
+    padding: 12px 16px;
+    background: var(--code-block-bg);
+    font-size: 0.9375rem;
+}
+
+.share-text small {
+    color: var(--secondary);
+    font-size: 0.8125rem;
+}
+
+.share-options {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.share-options > * {
+    flex: 1;
+}
+
+.share-option {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 54px;
+    border: 1px solid var(--tertiary);
+    border-radius: 12px;
+    color: var(--primary);
+    cursor: pointer;
+}
+
+.share-option:hover,
+.share-option[aria-expanded="true"] {
+    background: var(--code-bg);
+}
+
+.share-option svg,
+.share-menu svg {
+    flex: none;
+    width: 24px;
+    height: 24px;
+}
+
+.share-more {
+    position: relative;
+}
+
+.share-menu {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 10px);
+    width: 190px;
+    margin: 0;
+    padding: 8px;
+    border: 1px solid var(--tertiary);
+    border-radius: 12px;
+    background: var(--entry);
+    box-shadow: 0 10px 30px rgb(0 10 14 / 0.3);
+    list-style: none;
+}
+
+.share-menu[hidden],
+.share-native[hidden] {
+    display: none;
+}
+
+.share-menu :is(a, button) {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 8px;
+    color: var(--primary);
+    font: inherit;
+    font-size: 1rem;
+    line-height: 1.4;
+    text-align: start;
+    cursor: pointer;
+}
+
+.share-menu :is(a, button):hover {
+    background: var(--code-bg);
+}
+
+/* Cores de cada marca */
+.share-linkedin svg,
+.share-facebook svg {
+    padding: 4px;
+    border-radius: 4px;
+    background: #0a66c2;
+    color: #fff;
+    fill: currentColor;
+    stroke-width: 0;
+}
+
+.share-facebook svg {
+    padding: 4px 4px 0;
+    border-radius: 50%;
+    background: #0866ff;
+}
+
+.share-bluesky svg {
+    color: #0085ff;
+    fill: currentColor;
+}
+
+.share-status:not(:empty) {
+    margin-top: 10px;
+    color: var(--secondary);
+    font-size: 0.875rem;
+    text-align: center;
+}
+
+/* No celular o botão fica só com o ícone, para o título ter espaço. */
+@media (max-width: 600px) {
+    .title-row {
+        gap: 10px;
+    }
+
+    .share {
+        margin-top: 0;
+    }
+
+    .share-open {
+        justify-content: center;
+        width: 38px;
+        padding: 0;
+    }
+
+    .share-open span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+}

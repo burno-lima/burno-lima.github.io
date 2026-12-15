@@ -1,0 +1,5 @@
+<link rel="preload" href="{{ "fonts/literata-latin-wght-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{- /* Só no site publicado; o servidor local não conta visitas. */ -}}
+{{- with site.Params.goatcounter }}{{ if not hugo.IsServer }}
+<script data-goatcounter="https://{{ . }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+{{- end }}{{ end }}

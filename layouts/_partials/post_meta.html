@@ -1,0 +1,13 @@
+{{- /* Data do post e, se houver `ai` no topo do arquivo, o aviso ⓘ.
+       ai aceita um valor ou uma lista: 'edited' (corrigido), 'translated' (traduzido),
+       'written' (escrito com IA). Ex.: ai = ['edited', 'translated'] */ -}}
+<span class="meta-line" lang="en">
+  {{- if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format site.Params.DateFormat }}</time>{{ end }}
+  {{- with .Params.ai }}
+  {{- $ai := cond (reflect.IsSlice .) . (slice .) }}
+  {{- range $ai }}{{ if not (in (slice "edited" "translated" "written") .) }}{{ errorf "%s: ai = %q não existe; use edited, translated ou written" $.File.Path . }}{{ end }}{{ end }}
+  {{- $label := printf "%s with AI" (delimit $ai ", " " and " | humanize) }}
+  {{- $text := cond (in $ai "translated") "Translated by AI" (cond (eq $.Lang "pt") "IA" "AI") }}
+  <span class="ai-note" title="{{ $label }}"><span class="ai-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7v.01"/></svg>{{ $text }}</span><span class="ai-label">{{ $label }}</span></span>
+  {{- end }}
+</span>

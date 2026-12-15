@@ -12,4 +12,5 @@ hugo --minify                          # gera o site em public/
 ```
 
 Para publicar um post, troque `draft = true` por `false`.
-Antes de colocar no ar, ajuste o `baseURL` no `hugo.toml`.
+Cada push na `main` publica em https://burno-lima.github.io/ (GitHub Actions).
+As visitas aparecem no GoatCounter, ligado por `params.goatcounter` no `hugo.toml`.

@@ -1,52 +1,68 @@
-# Troque pelo domínio real antes de publicar.
-baseURL = 'https://example.org/'
-title = 'Blog do Bruno Lima'
+baseURL = 'https://burno-lima.github.io/'
+title = 'Burno'
 theme = 'PaperMod'
-defaultContentLanguage = 'pt'
 enableRobotsTXT = true
 
-[pagination]
-  pagerSize = 10
+# Posts em português em "/", traduções (arquivo.en.md) em "/en/".
+# A interface é em inglês nas duas versões.
+defaultContentLanguage = 'pt'
 
 [languages.pt]
   locale = 'pt-BR'
   label = 'Português'
+  weight = 1
 
-  [[languages.pt.menus.main]]
-    name = 'Posts'
-    pageRef = '/posts'
-    weight = 10
-  [[languages.pt.menus.main]]
-    name = 'Tags'
-    pageRef = '/tags'
-    weight = 20
-  [[languages.pt.menus.main]]
-    name = 'Busca'
-    pageRef = '/search'
-    weight = 30
-  [[languages.pt.menus.main]]
-    name = 'Sobre'
-    pageRef = '/sobre'
-    weight = 40
+[languages.en]
+  locale = 'en-US'
+  label = 'English'
+  weight = 2
 
-# O JSON é o índice usado pela página de busca.
+[pagination]
+  pagerSize = 10
+
+[[menus.main]]
+  name = 'Posts'
+  pageRef = '/posts'
+  weight = 10
+[[menus.main]]
+  name = 'Tags'
+  pageRef = '/tags'
+  weight = 20
+[[menus.main]]
+  name = 'About'
+  pageRef = '/about'
+  weight = 30
+
+# O JSON é o índice usado pela busca (Ctrl+K).
 [outputs]
   home = ['HTML', 'RSS', 'JSON']
 
 [params]
   env = 'production'
-  author = 'Bruno Lima'
-  description = 'Blog pessoal de Bruno Lima'
+  author = 'Burno'
+  description = "Burno's personal blog"
   defaultTheme = 'auto'
-  DateFormat = '02/01/2006'
-  ShowReadingTime = true
+  disableSpecial1stPost = true
+  DateFormat = 'January 2, 2006'
+  # Estatísticas de visitas: código da conta em goatcounter.com (o CODIGO de
+  # CODIGO.goatcounter.com). Vazio = desligado.
+  goatcounter = ''
+  ShowReadingTime = false
+  hideAuthor = true
   ShowPostNavLinks = true
-  ShowCodeCopyButtons = true
-  ShowToc = true
+  ShowCodeCopyButtons = false
+  ShowToc = false
+  # Botão Share: fileira principal e menu "...".
+  # Opções: x, linkedin, email, facebook, threads, bluesky, whatsapp, telegram
+  ShareButtons = ['x', 'linkedin', 'email']
+  ShareMore = ['facebook', 'threads', 'bluesky']
 
-  [params.homeInfoParams]
-    Title = 'Olá! 👋'
-    Content = 'Bem-vindo ao meu blog.'
+  [params.search]
+    fields = ['title', 'description', 'tags', 'content']
+
+  # Links de redes: acrescente outros aqui, separados por " · ".
+  [params.footer]
+    text = '[GitHub](https://github.com/burno-lima)'
 
 [markup.highlight]
   noClasses = false
