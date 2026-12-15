@@ -46,7 +46,7 @@ defaultContentLanguage = 'pt'
   DateFormat = 'January 2, 2006'
   # Estatísticas de visitas: código da conta em goatcounter.com (o CODIGO de
   # CODIGO.goatcounter.com). Vazio = desligado.
-  goatcounter = ''
+  goatcounter = 'burnolima'
   ShowReadingTime = false
   hideAuthor = true
   ShowPostNavLinks = true
