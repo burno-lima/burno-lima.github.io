@@ -340,26 +340,83 @@ body {
     }
 }
 
-/* Celular: o menu desce para uma segunda linha e a busca vira ícone. */
-@media (max-width: 600px) {
-    :root {
-        --header-height: 92px;
-    }
+.menu-toggle {
+    display: none;
+}
 
+@keyframes menu-in {
+    from {
+        opacity: 0;
+        translate: 0 -8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-menu {
+        animation: none !important;
+    }
+}
+
+/* Celular: o menu vira um hambúrguer e a busca vira ícone. */
+@media (max-width: 600px) {
     .site-nav {
-        flex-wrap: wrap;
-        align-content: center;
-        gap: 0 4px;
+        gap: 2px;
     }
 
     .site-name {
         margin-inline-end: auto;
     }
 
-    .site-menu {
+    .menu-toggle {
+        display: grid;
+        place-items: center;
         order: 1;
-        width: 100%;
+        width: 40px;
+        height: 40px;
+        margin-inline-end: -8px;
+        color: var(--primary);
+        cursor: pointer;
+    }
+
+    .menu-toggle[aria-expanded="false"] .menu-close,
+    .menu-toggle[aria-expanded="true"] .menu-open {
+        display: none;
+    }
+
+    /* Painel flutuante na largura da tela, com respiro nas laterais. */
+    .site-menu {
+        display: none;
+        position: absolute;
+        top: calc(100% + 12px);
+        inset-inline: var(--gap);
+        flex-direction: column;
+        gap: 2px;
         margin: 0;
+        padding: 8px;
+        border: 1px solid var(--tertiary);
+        border-radius: 14px;
+        background: var(--entry);
+        box-shadow: 0 16px 40px rgb(0 10 14 / 0.4);
+        font-size: 1.0625rem;
+        animation: menu-in 0.16s ease-out;
+    }
+
+    .menu-toggle[aria-expanded="true"] + .site-menu {
+        display: flex;
+    }
+
+    .site-menu a {
+        padding: 11px 14px;
+        border-radius: 8px;
+        color: var(--primary);
+    }
+
+    .site-menu a:is(:hover, [aria-current]) {
+        background: var(--code-bg);
+    }
+
+    .site-menu a[aria-current] {
+        color: var(--orange);
     }
 
     .search-bar {
@@ -458,24 +515,57 @@ body {
     column-gap: 12px;
 }
 
+.ai-note {
+    position: relative;
+}
+
 .ai-badge {
     display: inline-flex;
     align-items: center;
     gap: 5px;
+    margin: -8px;
+    padding: 8px;
     color: var(--primary);
     font-family: system-ui, sans-serif;
     font-size: 0.875rem;
     line-height: 1;
+    cursor: help;
 }
 
-/* Aparece só o selo; o texto fica para leitores de tela e na dica do mouse. */
-.ai-label {
+/* Explicação do selo: com o mouse, pelo teclado ou com um toque. */
+.ai-tip {
     position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
+    top: calc(100% + 10px);
+    left: 0;
+    z-index: 2;
+    padding: 8px 12px;
+    border: 1px solid var(--tertiary);
+    border-radius: 8px;
+    background: var(--entry);
+    box-shadow: 0 8px 24px rgb(0 10 14 / 0.3);
+    color: var(--primary);
+    font-size: 0.875rem;
+    line-height: 1.4;
     white-space: nowrap;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.15s;
+}
+
+.ai-badge[aria-expanded="true"] + .ai-tip,
+.ai-badge.is-hovered + .ai-tip,
+.ai-badge:focus-visible + .ai-tip {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* No celular a dica quebra a linha, se precisar, para caber na tela. */
+@media (max-width: 600px) {
+    .ai-tip {
+        width: max-content;
+        max-width: calc(100vw - 180px);
+        white-space: normal;
+    }
 }
 
 /* Tags no cartão. Ficam acima do link que cobre o cartão inteiro. */

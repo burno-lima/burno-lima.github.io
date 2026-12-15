@@ -5,3 +5,5 @@
 </dialog>
 {{- $js := resources.Get "js/search-dialog.js" | minify | fingerprint }}
 <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+{{- $nav := resources.Get "js/menu.js" | minify | fingerprint }}
+<script defer src="{{ $nav.RelPermalink }}" integrity="{{ $nav.Data.Integrity }}"></script>
