@@ -1,0 +1,51 @@
+baseURL = 'https://burno-lima.github.io/blog/'
+title = 'Blog do Bruno Lima'
+theme = 'PaperMod'
+defaultContentLanguage = 'pt'
+enableRobotsTXT = true
+
+[pagination]
+  pagerSize = 10
+
+[languages.pt]
+  locale = 'pt-BR'
+  label = 'Português'
+
+  [[languages.pt.menus.main]]
+    name = 'Posts'
+    pageRef = '/posts'
+    weight = 10
+  [[languages.pt.menus.main]]
+    name = 'Tags'
+    pageRef = '/tags'
+    weight = 20
+  [[languages.pt.menus.main]]
+    name = 'Busca'
+    pageRef = '/search'
+    weight = 30
+  [[languages.pt.menus.main]]
+    name = 'Sobre'
+    pageRef = '/sobre'
+    weight = 40
+
+# O JSON é o índice usado pela página de busca.
+[outputs]
+  home = ['HTML', 'RSS', 'JSON']
+
+[params]
+  env = 'production'
+  author = 'Bruno Lima'
+  description = 'Blog pessoal de Bruno Lima'
+  defaultTheme = 'auto'
+  DateFormat = '02/01/2006'
+  ShowReadingTime = true
+  ShowPostNavLinks = true
+  ShowCodeCopyButtons = true
+  ShowToc = true
+
+  [params.homeInfoParams]
+    Title = 'Olá! 👋'
+    Content = 'Bem-vindo ao meu blog.'
+
+[markup.highlight]
+  noClasses = false
