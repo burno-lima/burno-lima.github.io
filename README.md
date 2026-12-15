@@ -12,4 +12,4 @@ hugo --minify                          # gera o site em public/
 ```
 
 Para publicar um post, troque `draft = true` por `false`.
-Cada push na `main` publica em https://burno-lima.github.io/blog/ (GitHub Actions).
+Antes de colocar no ar, ajuste o `baseURL` no `hugo.toml`.

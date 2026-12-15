@@ -1,4 +1,5 @@
-baseURL = 'https://burno-lima.github.io/blog-burno-lima/'
+# Troque pelo domínio real antes de publicar.
+baseURL = 'https://example.org/'
 title = 'Blog do Bruno Lima'
 theme = 'PaperMod'
 defaultContentLanguage = 'pt'
