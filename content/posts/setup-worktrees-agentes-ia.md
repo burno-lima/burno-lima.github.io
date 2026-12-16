@@ -5,18 +5,20 @@ title = 'Setup Worktrees para trabalhar com agentes de IA'
 description = 'Como organizo branches e worktrees para desenvolver com agentes de IA.'
 tags = ['agentes', 'ia', 'git', 'worktrees', 'workflow']
 ai = 'edited'
-images = ['images/worktree-flow-pt.png']
+images = ['images/worktree-cycle-pt.png']
 +++
 
-Aqui eu registro como organizo branches e worktrees para desenvolver com agentes de IA: como fica a pasta, de onde a branch nasce e como o código chega em staging.
+Aqui eu registro como organizo branches e worktrees para desenvolver com agentes de IA: como fica o diretório, de onde a branch nasce e como o código chega em staging.
 
 ## A ideia
 
-**Uma task, uma pasta, com os repos dentro.**
+**Uma task, um diretório, com os repos dentro.**
 
-O git só deixa uma branch aberta por pasta. Com um worktree por task, cada agente trabalha na própria pasta, e várias sessões rodam ao mesmo tempo sem uma atrapalhar a outra.
+O git só deixa uma branch aberta por diretório. Com um worktree por task, cada agente trabalha no próprio diretório, e várias sessões rodam ao mesmo tempo sem uma atrapalhar a outra.
 
-## Como ficam as pastas
+{{< worktree-cycle >}}
+
+## Como ficam os diretórios
 
 ```
 dev/
@@ -35,10 +37,10 @@ dev/
 
 - `repositories/` é só referência. Não se trabalha ali.
 - O worktree nasce do clone que está em `repositories/`.
-- O nome da pasta é o nome da branch, com `-` no lugar de `/`.
-- Só entram na pasta os repos que a task altera.
-- A `-stg` tem worktree próprio. A pasta do repo nunca sai da branch original.
-- Nome de branch em inglês, porque ele vira o nome da pasta.
+- O nome do diretório é o nome da branch, com `-` no lugar de `/`.
+- Só entram no diretório os repos que a task altera.
+- A `-stg` tem worktree próprio. O diretório do repo nunca sai da branch original.
+- Nome de branch em inglês, porque ele vira o nome do diretório.
 
 ## De onde a branch nasce
 
@@ -134,7 +136,7 @@ git -C repositories/projeto-admin worktree remove "$PWD/worktrees/feat-new-sideb
 git -C repositories/projeto-admin worktree remove "$PWD/worktrees/feat-new-sidebar/projeto-admin"
 ```
 
-Nunca apagar a pasta na mão. Se acontecer, `git worktree prune` limpa o que sobrou.
+Nunca apagar o diretório na mão. Se acontecer, `git worktree prune` limpa o que sobrou.
 
 ## Deixar isso automático
 
@@ -150,7 +152,7 @@ E uma trava, porque regra escrita o agente pode esquecer. Um hook antes de cada 
 - push direto para `staging` ou `master`;
 - `push --force`.
 
-Em worktree, `.git` é um arquivo, não uma pasta. Para saber se há merge em andamento, perguntar ao git: `git rev-parse --git-path MERGE_HEAD`.
+Em worktree, `.git` é um arquivo, não um diretório. Para saber se há merge em andamento, perguntar ao git: `git rev-parse --git-path MERGE_HEAD`.
 
 O hook é só uma rede de segurança. A garantia de verdade é a proteção de branch no servidor do git.
 
@@ -160,13 +162,13 @@ O hook é só uma rede de segurança. A garantia de verdade é a proteção de b
 - **`node_modules` pode ir por hardlink** (`cp -al`), que é rápido e quase não ocupa disco. Se o lockfile for diferente do clone, rodar o install de verdade. Isso vale também para a `-stg`.
 - **`.env` sempre por cópia.** Com hardlink, editar em um lugar pode mudar no outro.
 - **Banco local é um só.** Ele sobe a partir do clone, e as tasks só se conectam. Duas tasks com migrations diferentes não rodam ao mesmo tempo.
-- **Nomes que colidem.** `feat/a-b` e `feat/a/b` dão na mesma pasta. Conferir a branch antes de reaproveitar uma pasta.
+- **Nomes que colidem.** `feat/a-b` e `feat/a/b` dão no mesmo diretório. Conferir a branch antes de reaproveitar um diretório.
 - **Remover só depois de testar e aprovar.** O merge em staging não encerra a task, porque o teste vem depois dele. Em feature grande, esperar também o segundo PR.
 - **Antes de remover um worktree,** conferir se não ficou nada sem commit ou sem push.
 
 ## Regras para o agente
 
-- Trabalhar só dentro da pasta da task, nunca no clone.
+- Trabalhar só dentro do diretório da task, nunca no clone.
 - Criar a branch a partir da `master`, salvo se eu pedir outra base.
 - Commitar só na branch original. A `-stg` só recebe.
 - PR sempre da `-stg` para `staging`. Quem aprova os PRs e leva para a `master` sou eu.

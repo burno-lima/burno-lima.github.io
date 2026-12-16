@@ -6,18 +6,20 @@ description = 'How I organize branches and worktrees to develop with AI agents.'
 slug = 'worktree-setup-ai-agents'
 tags = ['agents', 'ai', 'git', 'worktrees', 'workflow']
 ai = ['edited', 'translated']
-images = ['images/worktree-flow-en.png']
+images = ['images/worktree-cycle-en.png']
 +++
 
-This is how I organize branches and worktrees to develop with AI agents: what the folders look like, where each branch starts, and how the code gets to staging.
+This is how I organize branches and worktrees to develop with AI agents: what the directories look like, where each branch starts, and how the code gets to staging.
 
 ## The idea
 
-**One task, one folder, with the repos inside.**
+**One task, one directory, with the repos inside.**
 
-Git only lets you have one branch checked out per folder. With one worktree per task, each agent works in its own folder, and several sessions run at the same time without getting in each other's way.
+Git only lets you have one branch checked out per directory. With one worktree per task, each agent works in its own directory, and several sessions run at the same time without getting in each other's way.
 
-## Folder layout
+{{< worktree-cycle >}}
+
+## Directory layout
 
 ```
 dev/
@@ -36,10 +38,10 @@ dev/
 
 - `repositories/` is for reference only. No work happens there.
 - The worktree is created from the clone in `repositories/`.
-- The folder name is the branch name, with `-` instead of `/`.
-- Only the repos the task changes go in the folder.
-- The `-stg` branch has its own worktree. The repo folder never leaves the original branch.
-- Branch names are in English, because they become the folder name.
+- The directory name is the branch name, with `-` instead of `/`.
+- Only the repos the task changes go in the directory.
+- The `-stg` branch has its own worktree. The repo directory never leaves the original branch.
+- Branch names are in English, because they become the directory name.
 
 ## Where the branch starts
 
@@ -135,7 +137,7 @@ git -C repositories/projeto-admin worktree remove "$PWD/worktrees/feat-new-sideb
 git -C repositories/projeto-admin worktree remove "$PWD/worktrees/feat-new-sidebar/projeto-admin"
 ```
 
-Never delete the folder by hand. If it happens, `git worktree prune` cleans up what was left behind.
+Never delete the directory by hand. If it happens, `git worktree prune` cleans up what was left behind.
 
 ## Automating it
 
@@ -151,7 +153,7 @@ And a guard, because an agent can forget a written rule. A hook that runs before
 - direct pushes to `staging` or `master`;
 - `push --force`.
 
-In a worktree, `.git` is a file, not a folder. To find out whether a merge is in progress, ask git: `git rev-parse --git-path MERGE_HEAD`.
+In a worktree, `.git` is a file, not a directory. To find out whether a merge is in progress, ask git: `git rev-parse --git-path MERGE_HEAD`.
 
 The hook is only a safety net. The real guarantee is branch protection on the git server.
 
@@ -161,13 +163,13 @@ The hook is only a safety net. The real guarantee is branch protection on the gi
 - **`node_modules` can be hardlinked** (`cp -al`), which is fast and takes almost no disk space. If the lockfile differs from the clone's, run a real install. This also applies to `-stg`.
 - **Always copy `.env`.** With a hardlink, editing it in one place can change it in the other.
 - **There is only one local database.** It runs from the clone, and tasks only connect to it. Two tasks with different migrations can't run at the same time.
-- **Names that collide.** `feat/a-b` and `feat/a/b` end up in the same folder. Check the branch before reusing a folder.
+- **Names that collide.** `feat/a-b` and `feat/a/b` end up in the same directory. Check the branch before reusing a directory.
 - **Remove only after testing and approving.** The merge into staging doesn't end the task, because testing comes after it. In a large feature, wait for the second PR too.
 - **Before removing a worktree,** check that nothing was left uncommitted or unpushed.
 
 ## Rules for the agent
 
-- Work only inside the task folder, never in the clone.
+- Work only inside the task directory, never in the clone.
 - Create the branch from `master`, unless I ask for another base.
 - Commit only on the original branch. `-stg` only receives.
 - PRs always go from `-stg` to `staging`. I'm the one who approves PRs and takes things to `master`.

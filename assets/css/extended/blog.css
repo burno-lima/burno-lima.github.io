@@ -961,3 +961,31 @@ body {
     fill: var(--c);
     font-weight: 600;
 }
+
+/* Desenho do ciclo do worktree (shortcode worktree-cycle) */
+.flow .cyan { --c: var(--cyan); }
+
+.flow-box .folder {
+    font-size: 14px;
+}
+
+.flow-box .repo {
+    fill: var(--theme);
+    stroke-width: 1;
+}
+
+.flow-box .repo-name {
+    fill: var(--content);
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.flow-box .agent {
+    fill: var(--orange);
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.flow-label .cmd {
+    font-family: ui-monospace, monospace;
+}
