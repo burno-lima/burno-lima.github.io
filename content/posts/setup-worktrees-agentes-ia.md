@@ -5,11 +5,10 @@ title = 'Setup Worktrees para trabalhar com agentes de IA'
 description = 'Como organizo branches e worktrees para desenvolver com agentes de IA.'
 tags = ['agentes', 'ia', 'git', 'worktrees', 'workflow']
 ai = 'edited'
+images = ['images/worktree-flow-pt.png']
 +++
 
 Aqui eu registro como organizo branches e worktrees para desenvolver com agentes de IA: como fica a pasta, de onde a branch nasce e como o código chega em staging.
-
-Os nomes de projeto abaixo são só exemplos.
 
 ## A ideia
 
@@ -55,12 +54,7 @@ dev/
 
 ## Caminho até staging
 
-```
-master
-  └── feat/new-sidebar             todo commit novo é feito aqui
-        └── feat/new-sidebar-stg   só recebe: a original + a staging
-              └── PR para staging
-```
+{{< worktree-flow >}}
 
 1. Criar a branch da task a partir da `master`.
 2. Desenvolver e commitar nela.

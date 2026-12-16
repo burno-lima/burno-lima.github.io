@@ -30,8 +30,15 @@
     </button>
   </header>
   <div class="share-preview" lang="{{ site.Language.Locale }}">
+    {{- /* A mesma imagem que as redes mostram (params images do post); sem ela, uma capa com o título. */ -}}
+    {{- $images := partial "templates/_funcs/get-page-images" . }}
+    {{- with index $images 0 }}
+    <img class="share-image" src="{{ .RelPermalink }}" alt="" width="1200" height="630" loading="lazy">
+    {{- else }}
     <div class="share-cover"><span>{{ site.Title }}</span><strong>{{ .Title }}</strong></div>
+    {{- end }}
     <div class="share-text">
+      {{- if $images }}<strong>{{ .Title }}</strong>{{ end }}
       {{- with .Description }}<p>{{ . }}</p>{{ end }}
       <small>{{ (urls.Parse $url).Host }}</small>
     </div>

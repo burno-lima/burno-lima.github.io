@@ -1,0 +1,27 @@
+{{- /* Desenho do fluxo de branches (shortcode worktree-flow). Os textos seguem o idioma da página. */ -}}
+{{- $pt := dict
+  "title" "Fluxo das branches, da master até a staging"
+  "desc" "A branch da task nasce da master e recebe todo commit novo. Dela nasce a -stg, que recebe o merge da staging e vira o PR para a staging, onde eu testo. Se precisar corrigir, o trabalho volta para a branch original. Depois de aprovada, a original vai para a master."
+  "commits" "todo commit novo é feito aqui" "receives" "só recebe, nunca commito aqui" "test" "onde eu testo"
+  "s1" "cria a branch" "s2a" "cria a -stg" "s2b" "e leva os commits" "s3a" "merge" "s3b" "da staging" "s4" "abre o PR" "s5" "aprovado" "fix" "precisa corrigir? volta para a original" }}
+{{- $en := dict
+  "title" "Branch flow, from master to staging"
+  "desc" "The task branch starts from master and gets every new commit. The -stg branch starts from it, receives the staging merge and becomes the PR to staging, where I test it. If something needs fixing, the work goes back to the original branch. Once approved, the original goes to master."
+  "commits" "every new commit goes here" "receives" "only receives, no commits here" "test" "where I test it"
+  "s1" "create the branch" "s2a" "create -stg" "s2b" "and bring the commits" "s3a" "merge" "s3b" "staging" "s4" "open the PR" "s5" "approved" "fix" "needs a fix? back to the original" }}
+{{- $t := cond (eq .Page.Lang "pt") $pt $en }}
+<figure class="flow">
+<svg viewBox="0 0 440 532" role="img" aria-labelledby="flow-title flow-desc">
+<title id="flow-title">{{ $t.title }}</title><desc id="flow-desc">{{ $t.desc }}</desc>
+<defs>{{ range slice "line" "fix" "ok" }}<marker id="flow-{{ . }}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="flow-head {{ . }}" d="M0 0 10 5 0 10z"/></marker>{{ end }}</defs>
+<g class="flow-path line"><path marker-end="url(#flow-line)" d="M220 72V138"/><path marker-end="url(#flow-line)" d="M220 212V288"/><path marker-end="url(#flow-line)" d="M170 440V364"/><path marker-end="url(#flow-line)" d="M270 362V438"/></g>
+<path class="flow-path fix" marker-end="url(#flow-fix)" d="M90 476H54Q42 476 42 464V188Q42 176 54 176H88"/>
+<path class="flow-path ok" marker-end="url(#flow-ok)" d="M350 176H386Q398 176 398 164V58Q398 46 386 46H352"/>
+<g class="flow-box blue"><rect x="90" y="20" width="260" height="52" rx="10"/><text x="220" y="52">master</text></g>
+<g class="flow-box violet"><rect x="90" y="140" width="260" height="72" rx="10"/><text x="220" y="170">feat/new-sidebar</text><text class="note" x="220" y="194">{{ $t.commits }}</text></g>
+<g class="flow-box yellow"><rect x="90" y="290" width="260" height="72" rx="10"/><text x="220" y="320">feat/new-sidebar-stg</text><text class="note" x="220" y="344">{{ $t.receives }}</text></g>
+<g class="flow-box magenta"><rect x="90" y="440" width="260" height="72" rx="10"/><text x="220" y="470">staging</text><text class="note" x="220" y="494">{{ $t.test }}</text></g>
+<g class="flow-label"><text x="232" y="110">{{ $t.s1 }}</text><text x="232" y="246">{{ $t.s2a }}</text><text x="232" y="265">{{ $t.s2b }}</text><text x="159" y="396" text-anchor="end">{{ $t.s3a }}</text><text x="159" y="415" text-anchor="end">{{ $t.s3b }}</text><text x="282" y="405">{{ $t.s4 }}</text>
+<text class="ok" text-anchor="middle" transform="translate(418 111) rotate(90)">{{ $t.s5 }}</text><text class="fix" text-anchor="middle" transform="translate(30 326) rotate(-90)">{{ $t.fix }}</text></g>
+</svg>
+</figure>

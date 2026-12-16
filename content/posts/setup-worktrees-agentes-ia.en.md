@@ -6,11 +6,10 @@ description = 'How I organize branches and worktrees to develop with AI agents.'
 slug = 'worktree-setup-ai-agents'
 tags = ['agents', 'ai', 'git', 'worktrees', 'workflow']
 ai = ['edited', 'translated']
+images = ['images/worktree-flow-en.png']
 +++
 
 This is how I organize branches and worktrees to develop with AI agents: what the folders look like, where each branch starts, and how the code gets to staging.
-
-The project names below are just examples.
 
 ## The idea
 
@@ -56,12 +55,7 @@ dev/
 
 ## The path to staging
 
-```
-master
-  └── feat/new-sidebar             every new commit goes here
-        └── feat/new-sidebar-stg   only receives: the original + staging
-              └── PR to staging
-```
+{{< worktree-flow >}}
 
 1. Create the task branch from `master`.
 2. Develop and commit on it.

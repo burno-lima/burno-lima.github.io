@@ -747,6 +747,21 @@ body {
     font-size: 0.9375rem;
 }
 
+.share-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border-radius: 0;
+}
+
+.share-text strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 1.0625rem;
+    line-height: 1.3;
+}
+
 .share-text small {
     color: var(--secondary);
     font-size: 0.8125rem;
@@ -880,4 +895,69 @@ body {
         clip-path: inset(50%);
         white-space: nowrap;
     }
+}
+
+/* Desenho do fluxo de branches (shortcode worktree-flow) */
+.flow {
+    max-width: 520px;
+    margin: 24px auto;
+}
+
+.flow svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    font-size: 14px;
+}
+
+.flow .line { --c: var(--secondary); }
+.flow .fix { --c: var(--orange); }
+.flow .ok { --c: var(--cyan); }
+.flow .blue { --c: var(--blue); }
+.flow .violet { --c: var(--violet); }
+.flow .yellow { --c: var(--yellow); }
+.flow .magenta { --c: var(--magenta); }
+
+.flow-path {
+    fill: none;
+    stroke: var(--c);
+    stroke-width: 2;
+}
+
+.flow-path.fix {
+    stroke-dasharray: 6 5;
+}
+
+.flow-head {
+    fill: var(--c);
+}
+
+.flow-box rect {
+    fill: color-mix(in srgb, var(--c) 12%, var(--theme));
+    stroke: var(--c);
+    stroke-width: 1.5;
+}
+
+.flow-box text {
+    fill: var(--c);
+    font-family: ui-monospace, monospace;
+    font-size: 16px;
+    font-weight: 700;
+    text-anchor: middle;
+}
+
+.flow-box .note {
+    fill: var(--content);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.flow-label text {
+    fill: var(--content);
+}
+
+.flow-label :is(.ok, .fix) {
+    fill: var(--c);
+    font-weight: 600;
 }
