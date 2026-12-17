@@ -23,16 +23,16 @@ O git só deixa uma branch aberta por diretório. Com um worktree por task, cada
 ```
 dev/
 ├── repositories/                  clones oficiais, sempre na master
-│   ├── projeto-api/
-│   ├── projeto-web/
-│   └── projeto-admin/
+│   ├── backend/
+│   ├── frontend/
+│   └── microservice/
 └── worktrees/                     onde o trabalho acontece
     ├── feat-new-sidebar/
-    │   ├── projeto-admin/         branch feat/new-sidebar      (onde se trabalha)
-    │   └── projeto-admin-stg/     branch feat/new-sidebar-stg  (vira o PR)
+    │   ├── frontend/              branch feat/new-sidebar      (onde se trabalha)
+    │   └── frontend-stg/          branch feat/new-sidebar-stg  (vira o PR)
     └── fix-duplicate-item/
-        ├── projeto-api/           branch fix/duplicate-item
-        └── projeto-web/           branch fix/duplicate-item
+        ├── backend/               branch fix/duplicate-item
+        └── microservice/          branch fix/duplicate-item
 ```
 
 - `repositories/` é só referência. Não se trabalha ali.
@@ -86,9 +86,9 @@ A regra para escolher: **merge se o PR ficar só com arquivos da task; senão, c
 Criar o worktree da task:
 
 ```bash
-git -C repositories/projeto-admin fetch origin
-git -C repositories/projeto-admin worktree add --no-track \
-  -b feat/new-sidebar "$PWD/worktrees/feat-new-sidebar/projeto-admin" origin/master
+git -C repositories/frontend fetch origin
+git -C repositories/frontend worktree add --no-track \
+  -b feat/new-sidebar "$PWD/worktrees/feat-new-sidebar/frontend" origin/master
 ```
 
 O caminho precisa ser absoluto (por isso o `$PWD`). Com caminho relativo, o worktree nasce dentro do clone.
@@ -96,44 +96,44 @@ O caminho precisa ser absoluto (por isso o `$PWD`). Com caminho relativo, o work
 Criar a `-stg` por merge:
 
 ```bash
-git -C repositories/projeto-admin fetch origin
-git -C repositories/projeto-admin worktree add \
-  -b feat/new-sidebar-stg "$PWD/worktrees/feat-new-sidebar/projeto-admin-stg" feat/new-sidebar
-git -C worktrees/feat-new-sidebar/projeto-admin-stg merge origin/staging
+git -C repositories/frontend fetch origin
+git -C repositories/frontend worktree add \
+  -b feat/new-sidebar-stg "$PWD/worktrees/feat-new-sidebar/frontend-stg" feat/new-sidebar
+git -C worktrees/feat-new-sidebar/frontend-stg merge origin/staging
 ```
 
 Criar a `-stg` por cherry-pick:
 
 ```bash
-git -C repositories/projeto-admin fetch origin
-git -C repositories/projeto-admin worktree add --no-track \
-  -b feat/new-sidebar-stg "$PWD/worktrees/feat-new-sidebar/projeto-admin-stg" origin/staging
-git -C worktrees/feat-new-sidebar/projeto-admin-stg cherry-pick -x <commits da task>
+git -C repositories/frontend fetch origin
+git -C repositories/frontend worktree add --no-track \
+  -b feat/new-sidebar-stg "$PWD/worktrees/feat-new-sidebar/frontend-stg" origin/staging
+git -C worktrees/feat-new-sidebar/frontend-stg cherry-pick -x <commits da task>
 ```
 
 Levar uma correção da original para a `-stg`:
 
 ```bash
 # se a -stg foi criada por merge
-git -C worktrees/feat-new-sidebar/projeto-admin-stg merge feat/new-sidebar
+git -C worktrees/feat-new-sidebar/frontend-stg merge feat/new-sidebar
 
 # se foi criada por cherry-pick
-git -C worktrees/feat-new-sidebar/projeto-admin-stg cherry-pick -x <commits novos>
+git -C worktrees/feat-new-sidebar/frontend-stg cherry-pick -x <commits novos>
 ```
 
 Publicar as duas:
 
 ```bash
-git -C worktrees/feat-new-sidebar/projeto-admin push -u origin feat/new-sidebar
-git -C worktrees/feat-new-sidebar/projeto-admin-stg push -u origin feat/new-sidebar-stg
+git -C worktrees/feat-new-sidebar/frontend push -u origin feat/new-sidebar
+git -C worktrees/feat-new-sidebar/frontend-stg push -u origin feat/new-sidebar-stg
 ```
 
 Ver e remover:
 
 ```bash
-git -C repositories/projeto-admin worktree list
-git -C repositories/projeto-admin worktree remove "$PWD/worktrees/feat-new-sidebar/projeto-admin-stg"
-git -C repositories/projeto-admin worktree remove "$PWD/worktrees/feat-new-sidebar/projeto-admin"
+git -C repositories/frontend worktree list
+git -C repositories/frontend worktree remove "$PWD/worktrees/feat-new-sidebar/frontend-stg"
+git -C repositories/frontend worktree remove "$PWD/worktrees/feat-new-sidebar/frontend"
 ```
 
 Nunca apagar o diretório na mão. Se acontecer, `git worktree prune` limpa o que sobrou.
