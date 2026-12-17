@@ -173,3 +173,7 @@ O hook é só uma rede de segurança. A garantia de verdade é a proteção de b
 - Commitar só na branch original. A `-stg` só recebe.
 - PR sempre da `-stg` para `staging`. Quem aprova os PRs e leva para a `master` sou eu.
 - Nunca fazer push direto em `staging` ou `master`, nem `push --force`.
+
+## Conclusão
+
+Esse é o fluxo de trabalho que funciona para mim hoje. Talvez não seja o melhor, e provavelmente tem falhas que eu ainda vou descobrir. Por enquanto, meus agentes conseguem trabalhar bem assim. Com o tempo, ele deve passar por ajustes, seja ao encontrar uma falha, seja ao conhecer outros fluxos de trabalho.

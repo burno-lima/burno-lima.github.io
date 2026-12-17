@@ -174,3 +174,7 @@ The hook is only a safety net. The real guarantee is branch protection on the gi
 - Commit only on the original branch. `-stg` only receives.
 - PRs always go from `-stg` to `staging`. I'm the one who approves PRs and takes things to `master`.
 - Never push directly to `staging` or `master`, and never `push --force`.
+
+## Conclusion
+
+This is the workflow that works for me today. It may not be the best one, and it probably has flaws I have yet to find. For now, my agents work well this way. Over time it will likely need adjustments, whether because I find a flaw or because I learn about other workflows.
