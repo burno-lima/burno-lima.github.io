@@ -95,3 +95,5 @@ Even so, it stays installed for specific situations where a visual interface is 
 ## Conclusion
 
 This is the set of tools that works for me today. The trend in my setup over the past few months has been simplification: keeping the terminal, the agents, and a lightweight editor for reading and review at the center, while leaving everything else on demand for when it actually makes sense to open.
+
+The configs for the terminal tools (Ghostty, Fish, Neovim, and mise) are in my [dotfiles](https://github.com/burno-lima/dotfiles) repository.
