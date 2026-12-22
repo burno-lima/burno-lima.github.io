@@ -68,4 +68,7 @@
   {{- end }}
 </article>
 
+{{- $zoom := resources.Get "js/image-zoom.js" | minify | fingerprint }}
+<script defer src="{{ $zoom.RelPermalink }}" integrity="{{ $zoom.Data.Integrity }}"></script>
+
 {{- end }}{{/* end main */}}

@@ -989,3 +989,136 @@ body {
 .flow-label .cmd {
     font-family: ui-monospace, monospace;
 }
+
+/* Modal para ampliar imagens dos posts ao clicar */
+.post-content img.zoomable {
+    cursor: zoom-in;
+    transition: opacity 0.15s ease;
+}
+
+.post-content img.zoomable:hover {
+    opacity: 0.92;
+}
+
+.image-dialog {
+    max-width: 100vw;
+    max-height: 100vh;
+    max-height: 100dvh;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    margin: 0;
+    padding: 24px;
+    border: 0;
+    background: transparent;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.image-dialog[open] {
+    display: grid;
+    place-items: center;
+}
+
+.image-dialog.is-zoomed[open] {
+    display: block;
+    padding: 16px;
+}
+
+.image-dialog::backdrop {
+    background: rgb(0 20 26 / 0.85);
+    backdrop-filter: blur(4px);
+}
+
+.image-dialog figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    max-width: 94vw;
+    max-height: 92vh;
+    max-height: 92dvh;
+}
+
+.image-dialog.is-zoomed figure {
+    display: block;
+    max-width: none;
+    max-height: none;
+}
+
+.image-dialog img {
+    display: block;
+    max-width: 94vw;
+    max-height: 84vh;
+    max-height: 84dvh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+    border: 1px solid rgb(237 231 212 / 0.15);
+    box-shadow: 0 20px 60px rgb(0 0 0 / 0.5);
+    cursor: zoom-in;
+}
+
+.image-dialog.is-zoomed img {
+    max-width: none;
+    max-height: none;
+    width: min(220vw, 1400px);
+    height: auto;
+    cursor: zoom-out;
+}
+
+.image-dialog figcaption {
+    max-width: 72ch;
+    color: #ede7d4;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.image-dialog.is-zoomed figcaption {
+    display: none;
+}
+
+.image-dialog-close {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgb(237 231 212 / 0.25);
+    border-radius: 999px;
+    background: rgb(0 20 26 / 0.75);
+    color: #ede7d4;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.image-dialog-close:hover {
+    background: rgb(7 53 65 / 0.95);
+}
+
+@media (max-width: 640px) {
+    .image-dialog {
+        padding: 8px;
+    }
+
+    .image-dialog figure {
+        max-width: 100vw;
+    }
+
+    .image-dialog img {
+        max-width: calc(100vw - 16px);
+        max-height: 82dvh;
+        border-radius: 4px;
+    }
+
+    .image-dialog.is-zoomed img {
+        width: 240vw;
+    }
+}
