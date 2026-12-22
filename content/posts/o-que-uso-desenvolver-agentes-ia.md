@@ -55,6 +55,10 @@ O [Lazygit](https://github.com/jesseduffield/lazygit) é a interface de terminal
 
 Uso tanto direto no terminal quanto aberto em janela flutuante dentro do Neovim, o que deixa bem rápido conferir o que os agentes alteraram.
 
+## GitHub CLI (`gh`)
+
+O [GitHub CLI](https://cli.github.com) (`gh`) está instalado principalmente para os agentes de IA interagirem direto com o GitHub pelo terminal — criar repositórios, abrir PRs, consultar issues e verificar workflows quando eu peço. De vez em quando eu mesmo acabo usando para alguma checagem rápida, mas no dia a dia quem mais roda o `gh` são os agentes.
+
 ## Mise
 
 O [mise](https://mise.jdx.dev) centraliza o gerenciamento de versões de linguagens e ferramentas de CLI em um único lugar (Go, Node, Rust, Python, Neovim, Lazygit, `tree-sitter`, `btop`, entre outros).

@@ -56,6 +56,10 @@ That way, I don't have to keep re-explaining context, past decisions, or already
 
 I run it both directly in the terminal and inside a floating window in Neovim, which makes it quick to inspect what the agents changed.
 
+## GitHub CLI (`gh`)
+
+The [GitHub CLI](https://cli.github.com) (`gh`) is installed mainly so the AI agents can interact directly with GitHub from the terminal — creating repositories, opening PRs, checking issues, and inspecting workflows whenever I ask. Every now and then I use it myself for a quick check, but day to day it is mostly the agents running `gh`.
+
 ## Mise
 
 [mise](https://mise.jdx.dev) centralizes version management for languages and CLI tools in one place (Go, Node, Rust, Python, Neovim, Lazygit, `tree-sitter`, `btop`, among others).
