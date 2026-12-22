@@ -5,11 +5,14 @@ title = 'O que eu uso para desenvolver na era da codificação com agentes de IA
 description = 'As ferramentas que uso no dia a dia no meu fluxo de trabalho para desenvolver com agentes de IA.'
 tags = ['agentes', 'ia', 'ferramentas', 'setup', 'terminal', 'workflow']
 ai = 'written'
+images = ['images/setup-terminal.png']
 +++
 
 Vou mostrar as ferramentas que uso no dia a dia no meu fluxo de trabalho para desenvolvimento com agentes de IA.
 
 Com agentes escrevendo boa parte do código pelo terminal, o papel de quase todas as ferramentas mudou: algumas ganharam protagonismo, outras foram simplificadas e algumas só entram em cena quando realmente fazem falta.
+
+![Ghostty com Neovim, Antigravity e Lazygit rodando lado a lado](/images/setup-terminal.png)
 
 ## Ghostty
 

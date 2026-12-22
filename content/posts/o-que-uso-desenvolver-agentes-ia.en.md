@@ -6,11 +6,14 @@ description = 'The tools I use day to day in my workflow for developing with AI 
 slug = 'what-i-use-to-develop-with-ai-agents'
 tags = ['agents', 'ai', 'tools', 'setup', 'terminal', 'workflow']
 ai = ['written', 'translated']
+images = ['images/setup-terminal.png']
 +++
 
 Here are the tools I use day to day in my workflow for developing with AI agents.
 
 With agents writing much of the code from the terminal, the role of almost every tool has shifted: some took center stage, others were simplified, and a few only show up when they are actually needed.
+
+![Ghostty running Neovim, Antigravity, and Lazygit side by side](/images/setup-terminal.png)
 
 ## Ghostty
 
