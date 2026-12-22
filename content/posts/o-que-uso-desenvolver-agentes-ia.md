@@ -62,6 +62,12 @@ Uso tanto direto no terminal quanto aberto em janela flutuante dentro do Neovim,
 
 O [GitHub CLI](https://cli.github.com) (`gh`) está instalado principalmente para os agentes de IA interagirem direto com o GitHub pelo terminal — criar repositórios, abrir PRs, consultar issues e verificar workflows quando eu peço. De vez em quando eu mesmo acabo usando para alguma checagem rápida, mas no dia a dia quem mais roda o `gh` são os agentes.
 
+## ai-workspace
+
+Além das ferramentas prontas, mantenho o `ai-workspace`, um utilitário local próprio para automatizar as partes repetitivas do meu fluxo com agentes de IA. Ele nasceu por dois motivos: evitar que o agente precise montar comandos longos na mão (onde costuma errar mais) e transformar regras importantes em travas reais, em vez de depender só de instruções escritas.
+
+Na prática, ele tem o mesmo núcleo servido de duas formas: uma CLI para quando eu quero rodar algo rápido e um servidor MCP (junto com hooks) para os próprios agentes usarem como ferramentas. Sem banco nem estado local, ele cuida sob demanda do ciclo de [worktrees]({{< relref "setup-worktrees-agentes-ia" >}}) (criar, sincronizar e remover tasks com proteções no Git) e de levar aos agentes o contexto de tarefas e revisões de código.
+
 ## Mise
 
 O [mise](https://mise.jdx.dev) centraliza o gerenciamento de versões de linguagens e ferramentas de CLI em um único lugar (Go, Node, Rust, Python, Neovim, Lazygit, `tree-sitter`, `btop`, entre outros).
